@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: helpdesk-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: helpdesk_db
+      POSTGRES_USER: helpdesk_user
+      POSTGRES_PASSWORD:  ${DB_PASSWORD:-helpdesk_pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - helpdesk_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helpdesk_user -d helpdesk_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  helpdesk_data:

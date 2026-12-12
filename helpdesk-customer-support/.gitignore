@@ -1,0 +1,31 @@
+
+# Java / Maven
+**/target/
+*.class
+*.jar
+
+# React / Node
+**/node_modules/
+**/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Logs
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+**/application.properties
+
+.github/
+!**/application.example.properties
